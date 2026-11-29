@@ -1,0 +1,155 @@
+.portrait, .detail .compact-nav, .original-back, .contact .contact-home { display: none; }
+
+.portfolio-nav {
+  height: 58px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 6px 12px;
+  color: #213447;
+}
+.portfolio-nav nav { display: flex; align-items: center; gap: 8px; flex: none; }
+.portfolio-nav h1 { font-size: 16px; font-weight: 650; margin: 0; }
+.portfolio-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 13px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 650;
+  text-decoration: none;
+}
+.portfolio-nav .nav-back { color: #fff; background: #25415a; }
+.portfolio-nav .nav-back:hover { background: #365975; }
+.portfolio-nav .nav-back span { font: 25px/1 system-ui, sans-serif; }
+.portfolio-nav .nav-home { border: 1px solid #bbc8d3; background: #f8fafc; }
+.portfolio-nav a:focus-visible, .portrait a:focus-visible {
+  outline: 3px solid #3c94c6;
+  outline-offset: 2px;
+}
+.detail .screen {
+  width: min(100%, calc((100vh - 58px) * 16 / 9), 1664px);
+  width: min(100%, calc((100svh - 58px) * 16 / 9), 1664px);
+}
+.detail .viewport.expanded { max-height: calc(100svh - 58px); }
+.viewer button { min-height: 44px; }
+
+@media (max-width: 900px) and (orientation: portrait) {
+  html, body { height: auto; overflow: visible; }
+  main { display: block; height: auto; }
+  .detail .screen, .home .screen {
+    display: block;
+    width: 100%;
+    max-width: 680px;
+    height: auto;
+    margin-inline: auto;
+    padding: 0;
+  }
+  .detail .screen:not(.zoomed) { padding-top: 0; }
+  .home .screen > .mobile-intro, .home .screen > .mobile-home,
+  .screen > .viewport, .stage-tools { display: none; }
+  .portfolio-nav {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: block;
+    height: auto;
+    padding: 8px max(14px, env(safe-area-inset-right)) 9px max(14px, env(safe-area-inset-left));
+    border-bottom: 1px solid #cfd8df;
+    background: #edf0f2;
+  }
+  .portfolio-nav nav { justify-content: space-between; }
+  .portfolio-nav h1 { margin-top: 9px; font-size: clamp(18px, 4.8vw, 24px); }
+  .portrait {
+    display: grid;
+    gap: 12px;
+    padding: 12px max(14px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  }
+  .portrait-card {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    min-width: 0;
+    padding: 15px;
+    border-radius: 17px;
+    border: 1px solid #d9e1e8;
+    background: #fbfcfd;
+  }
+  .portrait-card h2 { margin: 0; color: #23394d; font-size: 18px; line-height: 1.4; }
+  .portrait-card p { margin: 0; font-size: 16px; line-height: 1.65; overflow-wrap: anywhere; }
+  .portrait-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .portrait-gallery > :first-child:last-child { grid-column: 1 / -1; }
+  .portrait-photo {
+    display: grid;
+    align-content: start;
+    min-width: 0;
+    border-radius: 11px;
+    overflow: hidden;
+    background: #e9eef2;
+    text-decoration: none;
+  }
+  .portrait-photo img { display: block; width: 100%; height: auto; max-height: 410px; object-fit: contain; }
+  .portrait-photo span { padding: 6px 8px; font-size: 13px; line-height: 1.4; }
+  .portrait-action {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 46px;
+    padding: 8px 12px;
+    border-radius: 11px;
+    font-weight: 650;
+    background: #e6eff6;
+    color: #25415a;
+    text-decoration: none;
+  }
+  .portrait-action span, .portrait-entry span { margin-left: 8px; }
+  .home .home-portrait { padding-top: 14px; }
+  .portrait-brand {
+    align-self: center;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 700;
+    max-width: 45%;
+  }
+  .home .screen-links { top: 14px; right: 14px; }
+  .home .screen-links a { display: flex; align-items: center; min-height: 44px; font-size: 14px; border-radius: 10px; }
+  .home .home-portrait .mobile-intro { display: block; padding: 8px 0 3px; }
+  .home .mobile-intro p { font-size: 15px; }
+  .home .mobile-intro p:first-of-type { font-size: 20px; }
+  .home .mobile-career { padding: 10px 12px; border-radius: 11px; font-size: 15px; }
+  .home .mobile-career span { font-size: 14px; margin-top: 5px; }
+  .portrait-entries { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .portrait-entry {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 48px;
+    overflow: hidden;
+    border: 1px solid #3a5266;
+    border-radius: 15px;
+    color: #fff;
+    background: #1d3345;
+    text-decoration: none;
+  }
+  .portrait-entry img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: center; }
+  .portrait-entry strong { display: flex; align-items: center; justify-content: space-between; padding: 10px; font-size: 14px; }
+  .portrait-hero { grid-column: 1 / -1; }
+  .portrait-hero img { aspect-ratio: 16 / 9; object-position: 76% center; }
+  .portrait-hero strong { font-size: 17px; padding-inline: 14px; }
+  .contact-with-wechat {
+    aspect-ratio: auto;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    min-height: auto;
+    margin-top: 12px;
+    padding: 22px 14px;
+    border-radius: 17px;
+  }
+  .contact-details { justify-items: center; text-align: center; overflow-wrap: anywhere; }
+  .contact-details h1 { display: none; }
+  .contact-details a { display: flex; align-items: center; justify-content: center; min-height: 44px; }
+  .wechat-contact img { width: clamp(154px, 43vw, 216px); }
+}
