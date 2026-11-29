@@ -280,7 +280,7 @@ main {
 }
 
 
-.contact:has(.wechat-contact) {
+.contact-with-wechat {
   grid-template-columns: max-content max-content;
   align-items: center;
   column-gap: clamp(16px, 4vw, 64px);
@@ -297,7 +297,7 @@ main {
 }
 .wechat-contact figcaption { font-size: 14px; }
 @media (max-width: 620px) {
-  .contact:has(.wechat-contact) { grid-template-columns: minmax(0, 1fr); row-gap: 22px; }
+  .contact-with-wechat { grid-template-columns: minmax(0, 1fr); row-gap: 22px; }
   .contact-details { justify-items: center; text-align: center; overflow-wrap: anywhere; }
   .contact-details h1 { padding-left: 0; margin-bottom: 0; }
 }
