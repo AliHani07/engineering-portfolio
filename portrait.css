@@ -25,6 +25,14 @@
 .portfolio-nav .nav-back:hover { background: #365975; }
 .portfolio-nav .nav-back span { font: 25px/1 system-ui, sans-serif; }
 .portfolio-nav .nav-home { border: 1px solid #bbc8d3; background: #f8fafc; }
+.portfolio-nav .scene-action {
+  background: #f6f8fa;
+  color: #162b3d;
+  border: 1px solid #ffffffc4;
+  box-shadow: 0 2px 6px #182c3b24;
+}
+.portfolio-nav .scene-action:hover { background: #e1edf6; }
+.scene-action span { margin-inline-start: 2px; font-size: 14px; }
 .portfolio-nav a:focus-visible, .portrait a:focus-visible {
   outline: 3px solid #3c94c6;
   outline-offset: 2px;
@@ -35,6 +43,68 @@
 }
 .detail .viewport.expanded { max-height: calc(100svh - 58px); }
 .viewer button { min-height: 44px; }
+
+.page-4 #piece-21,
+.page-5 #piece-5 { display: none; }
+.page-5 #piece-2 { width: calc(var(--u) * 239) !important; }
+
+@media (min-width: 901px), (orientation: landscape) {
+  :is(.page-4, .page-5) { background: #1c242c; }
+  :is(.page-4, .page-5) .screen {
+    width: min(100%, calc(100vh * 16 / 9), 1664px);
+    width: min(100%, calc(100svh * 16 / 9), 1664px);
+  }
+  :is(.page-4, .page-5) .viewport { border-radius: min(1vw, 14px); }
+  :is(.page-4, .page-5) .viewport.expanded { max-height: 100svh; }
+  :is(.page-4, .page-5) .portfolio-nav {
+    position: absolute;
+    z-index: 6;
+    top: clamp(8px, 1.45vw, 24px);
+    right: clamp(10px, 2.15vw, 36px);
+    height: auto;
+    padding: 0;
+  }
+  :is(.page-4, .page-5) .portfolio-nav h1 {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  :is(.page-4, .page-5) .portfolio-nav nav { gap: 9px; }
+  :is(.page-4, .page-5) .portfolio-nav a {
+    min-height: 44px;
+    padding-inline: clamp(10px, 1.05vw, 18px);
+    font-size: clamp(13px, 1.08vw, 17px);
+    white-space: nowrap;
+  }
+  :is(.page-4, .page-5) .nav-back {
+    color: #fff;
+    background: #192d41;
+    border: 1px solid #c3d3e35c;
+  }
+  :is(.page-4, .page-5) .nav-back:hover { background: #2d4c67; }
+  :is(.page-4, .page-5) .stage-tools {
+    right: 10px;
+    padding: 3px;
+    gap: 2px;
+    border: 1px solid #d1dbe350;
+    border-radius: 12px;
+    color: #fff;
+    background: #192d41e8;
+  }
+  :is(.page-4, .page-5) .stage-tools button {
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+  }
+  :is(.page-4, .page-5) .stage-tools button:hover {
+    background: #ffffff25;
+  }
+}
 
 @media (max-width: 900px) and (orientation: portrait) {
   html, body { height: auto; overflow: visible; }
@@ -57,8 +127,8 @@
     display: block;
     height: auto;
     padding: 8px max(14px, env(safe-area-inset-right)) 9px max(14px, env(safe-area-inset-left));
-    border-bottom: 1px solid #cfd8df;
-    background: #edf0f2;
+    border-bottom: 1px solid #d7dfe6;
+    background: #edf0f2fa;
   }
   .portfolio-nav nav { justify-content: space-between; }
   .portfolio-nav h1 { margin-top: 9px; font-size: clamp(18px, 4.8vw, 24px); }
@@ -152,4 +222,23 @@
   .contact-details h1 { display: none; }
   .contact-details a { display: flex; align-items: center; justify-content: center; min-height: 44px; }
   .wechat-contact img { width: clamp(154px, 43vw, 216px); }
+  :is(.page-4, .page-5) .portfolio-nav h1 { margin-top: 12px; }
+  :is(.page-4, .page-5) .portfolio-nav a {
+    font-size: clamp(13px, 3.8vw, 15px);
+    padding-inline: clamp(9px, 2.5vw, 13px);
+  }
+  :is(.page-4, .page-5) .portrait-card:first-child { padding: 8px 8px 12px; }
+  :is(.page-4, .page-5) .portrait-card:first-child p {
+    padding-inline: 7px;
+    color: #4b5e70;
+    font-size: 14px;
+  }
+  .page-5 .portrait-gallery > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .page-5 .portrait-gallery:has(> :nth-child(3)) > :last-child img { max-height: 136px; }
+}
+
+@media (orientation: landscape) and (max-width: 900px) {
+  :is(.page-4, .page-5) .portfolio-nav { top: 5px; right: 8px; }
+  :is(.page-4, .page-5) .portfolio-nav nav { gap: 5px; }
+  :is(.page-4, .page-5) .portfolio-nav a { padding-inline: 8px; }
 }
