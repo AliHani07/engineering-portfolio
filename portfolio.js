@@ -30,10 +30,10 @@ if (typeof HTMLDialogElement !== 'undefined') {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       const photo = link.querySelector('img');
-      const name = photo?.alt || '总体仿真';
-      const media = document.createElement(photo ? 'img' : 'video');
+      const name = link.dataset.title || photo?.alt || '总体仿真';
+      const media = document.createElement(link.hasAttribute('data-video') ? 'video' : 'img');
       media.src = link.href;
-      if (photo) media.alt = name;
+      if (link.hasAttribute('data-zoom')) media.alt = name;
       else {
         media.controls = true;
         media.autoplay = true;
